@@ -151,7 +151,7 @@ app.get("/api/menu", async (req, res) => {
     `SELECT id, category, name, price, allergens, image,
             vegan_available, vegan_price, vegan_allergens FROM menu_items
      WHERE available = 1
-     ORDER BY FIELD(category,'cookies','brownies','cakes','cupcakes','loaves', 'seasonal'), name`
+     ORDER BY FIELD(category,'cookies','brownies','cakes','cupcakes','loafs'), name`
   );
   const splitList = str => (str ? str.split(",").map(a => a.trim()).filter(Boolean) : []);
   res.json({
@@ -172,17 +172,20 @@ const ORDER_SELECT = `
   SELECT o.id, o.menu_item_id, o.is_vegan,
          IF(o.is_vegan, CONCAT('Vegan ', m.name), IF(m.vegan_available, CONCAT('Regular ', m.name), m.name)) AS item_name,
          IF(o.is_vegan, m.vegan_price, m.price) AS price, o.quantity,
-         o.pickup_date, o.notes, o.status, o.created_at,
+         o.pickup_date, o.notes, o.status, o.payment_method, o.payment_status, o.created_at,
          (IF(o.is_vegan, m.vegan_price, m.price) * o.quantity) AS total
   FROM orders o JOIN menu_items m ON m.id = o.menu_item_id`;
 
 const shapeOrder = r => ({ ...r, is_vegan: !!r.is_vegan, price: Number(r.price), total: Number(r.total) });
+
+const PAYMENT_METHODS = ["Pay at pickup", "Cash App", "Zelle"];
 
 async function validateOrder(body) {
   const menu_item_id = Number(body.menu_item_id);
   const quantity = Number(body.quantity);
   const pickup_date = String(body.pickup_date || "");
   const notes = String(body.notes || "").trim();
+  const payment_method = String(body.payment_method || "");
   const is_vegan = body.is_vegan === true || body.is_vegan === 1 || body.is_vegan === "1" || body.is_vegan === "true";
 
   if (!Number.isInteger(menu_item_id)) return { error: "Please choose a treat." };
@@ -194,13 +197,14 @@ async function validateOrder(body) {
   if (pickup_date < localDate(1))
     return { error: "Pickup must be tomorrow or later. Treats are baked fresh to order." };
   if (notes.length > 300) return { error: "Special requests must be 300 characters or fewer." };
+  if (!PAYMENT_METHODS.includes(payment_method)) return { error: "Please choose how you will pay." };
 
   const [found] = await db.query(
     "SELECT id, vegan_available, vegan_price FROM menu_items WHERE id = ? AND available = 1", [menu_item_id]);
   if (!found.length) return { error: "That treat is not available." };
   if (is_vegan && !(found[0].vegan_available && found[0].vegan_price != null))
     return { error: "That treat doesn't come in a vegan version." };
-  return { value: { menu_item_id, quantity, pickup_date, notes, is_vegan: is_vegan ? 1 : 0 } };
+  return { value: { menu_item_id, quantity, pickup_date, notes, payment_method, is_vegan: is_vegan ? 1 : 0 } };
 }
 
 const orderId = req => {
@@ -217,14 +221,44 @@ app.get("/api/orders", requireAuth, async (req, res) => {
 });
 
 app.post("/api/orders", requireAuth, async (req, res) => {
+
+  console.log("POST /api/orders HIT");
+
+  console.log("REQUEST BODY:", req.body);
+
   const { error, value } = await validateOrder(req.body);
-  if (error) return res.status(400).json({ error });
+
+  console.log("VALIDATED:", value);
+
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  console.log("INSERTING PAYMENT:", value.payment_method);
+
   const [result] = await db.query(
-    "INSERT INTO orders (user_id, menu_item_id, is_vegan, quantity, pickup_date, notes) VALUES (?,?,?,?,?,?)",
-    [req.session.user.id, value.menu_item_id, value.is_vegan, value.quantity, value.pickup_date, value.notes]
+    "INSERT INTO orders (user_id, menu_item_id, is_vegan, quantity, pickup_date, notes, payment_method) VALUES (?,?,?,?,?,?,?)",
+    [
+      req.session.user.id,
+      value.menu_item_id,
+      value.is_vegan,
+      value.quantity,
+      value.pickup_date,
+      value.notes,
+      value.payment_method
+    ]
   );
-  const [rows] = await db.query(ORDER_SELECT + " WHERE o.id = ?", [result.insertId]);
-  res.status(201).json({ order: shapeOrder(rows[0]) });
+
+  const [rows] = await db.query(
+    ORDER_SELECT + " WHERE o.id = ?",
+    [result.insertId]
+  );
+
+  console.log("AFTER INSERT:", rows[0]);
+
+  res.status(201).json({
+    order: shapeOrder(rows[0])
+  });
 });
 
 app.put("/api/orders/:id", requireAuth, async (req, res) => {
@@ -237,8 +271,8 @@ app.put("/api/orders/:id", requireAuth, async (req, res) => {
   const { error, value } = await validateOrder(req.body);
   if (error) return res.status(400).json({ error });
   await db.query(
-    "UPDATE orders SET menu_item_id=?, is_vegan=?, quantity=?, pickup_date=?, notes=? WHERE id=? AND user_id=?",
-    [value.menu_item_id, value.is_vegan, value.quantity, value.pickup_date, value.notes, id, req.session.user.id]
+    "UPDATE orders SET menu_item_id=?, is_vegan=?, quantity=?, pickup_date=?, notes=?, payment_method=? WHERE id=? AND user_id=?",
+    [value.menu_item_id, value.is_vegan, value.quantity, value.pickup_date, value.notes, value.payment_method, id, req.session.user.id]
   );
   const [rows] = await db.query(ORDER_SELECT + " WHERE o.id = ?", [id]);
   res.json({ order: shapeOrder(rows[0]) });
@@ -289,5 +323,14 @@ app.use((err, req, res, next) => {
 db.query("SELECT 1")
   .then(() => console.log("Database connected"))
   .catch(e => console.error("Could not connect to MySQL:", e.message));
-
+  
+console.log("SERVER FILE UPDATED");
 app.listen(PORT, () => console.log(`Vonnie Treats running at http://localhost:${PORT}`));
+
+async function loadOrders() {
+  orders = (await api("/api/orders")).orders;
+
+  console.log(orders);
+
+  renderOrders();
+}

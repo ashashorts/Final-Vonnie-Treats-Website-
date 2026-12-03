@@ -132,8 +132,36 @@
           id="notes"
           maxlength="300"
           rows="3"
-          placeholder="Flavors, allergies, writing on a cake…">
+          placeholder="Flavors, allergies, writing on a cake, etc...">
         </textarea>
+
+        <!-- Payment method selection -->
+        <p class="field-label">How will you pay?</p>
+        <div class="pay-options"
+             id="pay-options"
+             role="radiogroup"
+             aria-label="Payment method">
+          <label class="pay-opt">
+            <input type="radio"
+                   name="payment_method"
+                   value="Pay at pickup"
+                   checked>
+            Pay at pickup
+          </label>
+          <label class="pay-opt">
+            <input type="radio"
+                   name="payment_method"
+                   value="Cash App">
+            Cash App
+          </label>
+          <label class="pay-opt">
+            <input type="radio"
+                   name="payment_method"
+                   value="Zelle">
+            Zelle
+          </label>
+        </div>
+        <p class="pay-info" id="pay-info"></p>  
 
         <!-- Displays the calculated order total -->
         <div class="slip-total">

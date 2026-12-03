@@ -230,3 +230,13 @@ small { display: block; opacity: .8; margin-top: .25rem; }
   position: absolute !important; top: 70px !important; right: 20px !important;
   z-index: 999999 !important; transform: none !important;
 }
+/* ---------- Payment choice ---------- */
+.pay-options { display: flex; flex-direction: column; gap: .4rem; margin: .3rem 0 .5rem; }
+.pay-opt {
+  display: flex; align-items: center; gap: .6rem; margin: 0; font-weight: 400; cursor: pointer;
+  padding: .5rem .8rem; border: 2px solid var(--card-border); border-radius: 12px;
+}
+.pay-opt input { width: auto; margin: 0; accent-color: var(--accent-color); }
+.pay-opt:has(input:checked) { border-color: var(--accent-color); font-weight: 700; }
+.pay-info { font-size: .9rem; margin: .2rem 0 0; }
+.status-paid { background: #c7efd3; color: #1b5e37; }
