@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Defines the character encoding used by the webpage -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures proper responsive behavior across different devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
+  <title>Vonnie Treats | Menu</title>
+
+  <!-- Imports custom Google Fonts used throughout the website -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet containing website-wide styles -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional application-specific styles -->
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+  <!-- Main content area for the bakery menu page -->
+  <main>
+
+    <!-- Hero section displaying the menu title -->
+    <section class="menu-hero">
+
+      <!-- Decorative menu label/header -->
+      <span class="recipe-label">
+        VONNIE TREATS MENU
+      </span>
+
+    </section>
+
+    <!-- Main menu display section -->
+    <section class="menu-card">
+
+      <!-- Navigation area used for menu categories -->
+      <!-- Categories are loaded dynamically using JavaScript -->
+      <div class="category-nav" id="category-nav"></div>
+
+      <!-- Container for all menu items and sections -->
+      <!-- Content is loaded dynamically from menu-page.js -->
+      <div id="menu-sections">
+        <p class="empty-note">Loading the menu…</p>
+      </div>
+
+    </section>
+
+    <!-- Additional bakery information section -->
+    <section class="bakery-info">
+
+      <!-- Section heading -->
+      <h2>Fresh From The Bakery</h2>
+
+      <!-- Information about product freshness -->
+      <p>All treats are baked fresh to order.</p>
+
+      <!-- Allergy notice for customers -->
+      <p>Allergy information is provided for every menu item.</p>
+
+      <!-- Shared kitchen disclaimer -->
+      <p>Products are prepared in a shared kitchen environment.</p>
+
+      <!-- Directs customers to the ordering page -->
+      <p>Visit our Order Form page to place your order.</p>
+
+    </section>
+
+  </main>
+
+  <!-- Loads shared functionality used across all pages -->
+  <script src="/site.js" defer></script>
+
+  <!-- Loads menu-specific functionality and dynamically displays menu items -->
+  <script src="/menu-page.js" defer></script>
+
+</body>
+</html>

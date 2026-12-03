@@ -1,25 +1,18 @@
 {
   "name": "vonnie-treats",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Vonnie Treats bakery website with accounts, orders (CRUD), and a customer dashboard",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ashashorts/Dark-Mode-Vonnie-Treats-.git"
-  },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/ashashorts/Dark-Mode-Vonnie-Treats-/issues"
-  },
-  "homepage": "https://github.com/ashashorts/Dark-Mode-Vonnie-Treats-#readme",
   "dependencies": {
-    "express": "^5.3.0",
-    "express-session": "^1.19.0"
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.0"
   }
 }

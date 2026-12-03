@@ -1,107 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Defines the character encoding used by the webpage -->
   <meta charset="UTF-8">
-  <title>Vonnie Treats — Home</title>
 
-  <!-- Importing bakery-style bubble fonts from Google -->
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-  <!-- Linking the main stylesheet that controls all bakery aesthetics -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- Makes the page responsive on mobile phones, tablets, and desktops -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
+  <title>Vonnie Treats | Home</title>
+
+  <!-- Imports custom Google Fonts used throughout the website -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet containing website-wide styles -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional styling specific to application features -->
+  <link rel="stylesheet" href="/app.css">
 </head>
 
 <body>
 
+  <!-- Main storefront section displayed on the homepage -->
+  <main class="storefront">
 
+    <!-- Decorative bakery awning to create the storefront appearance -->
+    <div class="awning" aria-hidden="true"></div>
 
-  <!-- Dark mode toggle button (works across all pages) -->
-  <button id="theme_toggler" class="theme-btn">Dark or Light mode</button>
+    <!-- Main welcome card introducing visitors to the bakery -->
+    <section class="shop-window">
 
-  <!-- ============================================================
-       MAIN HEADER SECTION
-       Contains the bakery logo, title, and navigation menu.
-       Styled with a double border + pastel gradient for a cute bakery feel.
-  ============================================================ -->
+      <!-- Displays the bakery's open status and freshness message -->
+      <div class="open-sign">
+        Open · Baked fresh to order
+      </div>
 
-    <!-- Logo container: holds the uploaded bakery mascot image + title -->
-    <div class="logo">
-      <img src="images/vonniewebsitepicture.png" alt="Vonnie Treats Logo" class="logo-img">
-      <h1>Vonnie Treats</h1>
-    </div>
-
-     <div class="account-links">
-        <a href="register.html" class="account-btn">Register</a>
-        <a href="login.html" class="account-btn">Login</a>
-    </div>
-
-    <!-- Menu toggle button for mobile-friendly dropdown navigation -->
-     <button id="menu-toggle" class="menu-toggle">Menu</button>
-
-    <!-- Dropdown navigation menu with dessert icons for extra charm -->
-   <nav class="dropdown-nav" id="dropdown-nav">
-  <a href="index.html">
-      <img src="images/brownie.png" class="menu-icon" alt="Home Icon">
-      Home
-  </a>
-  <a href="about.html">
-      <img src="images/cupcake.png" class="menu-icon" alt="About Icon">
-      About
-  </a>
-  <a href="contact.html">
-      <img src="images/donut.png" class="menu-icon" alt="Contact Icon">
-      Contact
-  </a>
-  <a href="menu.html">
-      <img src="images/bundt cake.png" class="menu-icon" alt="Menu Icon">
-      Menu
-  </a>
-  <a href="orderform.html">
-      <img src="images/cinnamon roll.png" class="menu-icon" alt="Order Form Icon">
-      Order Form
-  </a>
-  <a href="customerdashboard.html">
-      <img src="images/cheesecake.png" class="menu-icon" alt="Dashboard Icon">
-      Customer Dashboard
-  </a>
-
-</nav>
-
-  <header class="site-header"></header>
-
-  <!-- ============================================================
-       MAIN CONTENT WRAPPER
-       Centers all homepage content and keeps spacing consistent.
-  ============================================================ -->
-  <main class="home-wrapper">
-
-    <!-- ============================================================
-         WELCOME CARD
-         Uses pastel stripes + calling-card border + pastry decorations.
-         Introduces visitors to the bakery with warm, friendly text.
-    ============================================================ -->
-    <section class="home-card pastel-card calling-card">
-
-
-      <!-- Section title -->
+      <!-- Main homepage heading -->
       <h2>Welcome to Vonnie Treats</h2>
 
-      <!-- Introductory bakery description -->
-      <p>Fresh pastries, warm flavors, and homemade desserts inspired by family tradition.</p>
-      <p>Explore our treats, learn our story, and stay connected as our bakery grows.</p>
+      <!-- Short description highlighting the bakery's products -->
+      <p>
+        Fresh pastries, warm flavors, and homemade desserts.
+      </p>
+
+      <!-- Brief introduction encouraging visitors to explore the site -->
+      <p>
+        Explore our treats, learn our story, and stay connected
+        as our bakery grows.
+      </p>
+
+      <!-- Decorative bakery shelf area used for showcasing treats -->
+      <div class="shelf" aria-label="A peek at the treats in our window">
+      </div>
+
+      <!-- Navigation buttons directing visitors to key site features -->
+      <div class="door-actions">
+
+        <!-- Takes users to the bakery menu page -->
+        <a href="/menu.html" class="btn">
+          See the menu
+        </a>
+
+        <!-- Takes users to the online order form -->
+        <a href="/orderform.html" class="btn btn-ghost">
+          Place an order
+        </a>
+
+      </div>
+
     </section>
 
-  <!-- ============================================================
-       FOOTER CALLING-CARD
-       Styled to match the header and index cards.
-       Reinforces brand identity and closes the page visually.
-  ============================================================ -->
-  <footer class="site-footer">
-    © 2026 Vonnie Treats 
-  </footer>
+  </main>
 
-  <!-- JavaScript files controlling dark mode + menu toggle -->
-  <script src="theme.js"></script>
-  <script src="menu.js"></script>
+  <!-- Loads shared JavaScript functionality used throughout the website -->
+  <script src="/site.js" defer></script>
 
 </body>
 </html>

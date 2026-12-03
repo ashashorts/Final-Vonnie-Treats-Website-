@@ -3,7 +3,7 @@
 ============================================================ */
 :root {
   --body-bg: #FFF5E1;
-  --text-color: #5A3E2B;
+  --text-color: #5a3e2bc3;
   --sprinkle-1: #F9D5E5;
   --sprinkle-2: #FCE4EC;
   --header-bg: linear-gradient(90deg, #F9D5E5, #FCE4EC);
@@ -12,19 +12,171 @@
   --hover-gold: #F4B41A;
   --card-bg: #FFFFFF;
   --card-border: #F9D5E5;
+  --sprinkle-1: #efc3d6;  
+  --sprinkle-2: #f7ddf2;  
 
+}
+body {
+    /* Warm bakery background color */
+  background-color: var(--body-bg);
+  color: var(--text-color);
+    /* Sprinkle pattern used across all pages */
+  background-image: radial-gradient(var(--sprinkle-1) 1px, transparent 1px),
+                    radial-gradient(var(--sprinkle-2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
 }
 
 /* ============================================================
-   DARK MODE
+   DARK MODE 
 ============================================================ */
 .dark_mode {
-  --body-bg: #292526;              /* Dark background */
-  --text-color: #5c3f2b;           /* Dark bakery brown text */
-  --accent-color: #b03f7b;         /* Dark berry accent */
-  --card-bg: #fa8db1;              /* Dark blush card background */
-  --card-border: #ba3973;          /* rasberry shade*/
+  --body-bg: #292526;
+  --text-color: #ffd9c0;
+  --accent-color: #ff88c7;
+  --card-bg: #f8c5d6;
+  --card-border: #e47cab;
+  --sprinkle-1: #efc3d6;  /* strawberry frosting */
+  --sprinkle-2: #f6f7dd;  /* whipped cream pink */
 
+}
+
+/* Page Background */
+body.dark_mode {
+    /* Warm bakery background color */
+  background-color: var(--body-bg);
+  color: var(--text-color);
+    /* Sprinkle pattern used across all pages */
+  background-image: radial-gradient(var(--sprinkle-1) 1px, transparent 1px),
+                    radial-gradient(var(--sprinkle-2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+
+/* Main Content Area */
+.dark_mode .content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 3rem;
+}
+
+/* Recipe Card */
+.dark_mode .recipe-card {
+  background: var(--card-bg);
+  border: 5px solid var(--card-border);
+  border-radius: 30px;
+  box-shadow:
+    0 15px 35px var(--shadow-color);
+  width: min(1300px, 94%);
+  padding: 4rem 5rem;
+  color:  #cfa293;;
+}
+
+/* Recipe Label */
+.dark_mode .recipe-label {
+  color: #a85180;
+  letter-spacing: 3px;
+}
+
+/* Main Title */
+.dark_mode .recipe-card h2 {
+  color: #8e2d66;
+  font-family: "Dancing Script", cursive;
+}
+
+/* Section Titles */
+.dark_mode .recipe-card h3 {
+  color: #9c386b;
+}
+
+/* Text */
+.dark_mode .recipe-intro,
+.dark_mode .recipe-notes,
+.dark_mode p,
+.dark_mode li {
+  color: #cfa293;
+}
+
+/* Ingredients */
+.dark_mode .ingredient-list li {
+  color: #744c5d;
+}
+
+/* Divider Lines */
+.dark_mode .recipe-divider {
+  background: var(--divider-color);
+}
+
+/* Email */
+.dark_mode .recipe-email {
+  color:  #cfa293;;
+  font-weight: 700;
+}
+
+/* Buttons */
+.dark_mode .recipe-buttons a,
+.dark_mode .instagram-button {
+
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: 2px solid var(--card-border);
+  box-shadow:
+      0 4px 10px rgba(155, 77, 113, 0.082);
+  transition: all .3s ease;
+}
+
+/* Button Hover */
+.dark_mode .recipe-buttons a:hover,
+.dark_mode .instagram-button:hover {
+
+  background: var(--button-hover);
+  transform: translateY(-3px);
+  box-shadow:
+      0 10px 18px  #993d6e;
+
+}
+
+/* Directions Numbers */
+.dark_mode .direction-step strong {
+  color: #8f3563;
+}
+
+/* Thank You Note */
+.dark_mode .recipe-signoff {
+  color: #993d6e;
+  font-family: "Dancing Script", cursive;
+}
+
+/* Footer */
+.dark_mode .site-footer {
+  background: #241f20;
+  color: #c9a893;
+  border-top: 2px solid #4b363d;
+}
+
+/* Navigation */
+.dark_mode .dropdown-nav {
+  background: #342e30;
+}
+.dark_mode .dropdown-nav a {
+  color: #e8a4b9;
+}
+.dark_mode .dropdown-nav a:hover {
+  color: #e96eb0;
+}
+/* Theme Button */
+.dark_mode .theme-btn {
+  background: #ffdff0;
+  color: #993d6e;
+  border: none;
+}
+
+/* Logo Title */
+.dark_mode .logo h1 {
+  color: #feaecf;
 }
 
 
@@ -42,11 +194,15 @@ h3, h4 {
   color: var(--accent-color);
 }
 
-body, p, li {
-  font-family: 'Nunito', sans-serif;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  color: var(--text-color);
+body,
+p,
+li,
+.recipe-label,
+.recipe-intro,
+.recipe-notes,
+.direction-step {
+
+    font-family: 'Quicksand', sans-serif;
 }
 
 .home-card h3,
@@ -166,7 +322,7 @@ body, p, li {
 
 .home-card {
   background: var(--card-bg);
-  border: 4px solid var(--card-border);
+  border: 5px solid #f1c7d8;
   border-radius: 25px;
   padding: 2rem;
   max-width: 700px;
@@ -203,9 +359,9 @@ body, p, li {
 ======================================================================================================================= */
 
 /* ============================================================
-   GLOBAL PAGE STYLING — ABOUT PAGE
+   ABOUT PAGE - GLOBAL PAGE STYLING
    Controls the background, text color, and sprinkle pattern.
-   This is the original aesthetic used before adding decorations.
+   This is applied to all pages for a consistent bakery theme.
 ============================================================ */
 body {
   margin: 0;
@@ -276,7 +432,6 @@ body {
 
 }
 
-
 /* ============================================================
    GLOBAL PAGE STYLING — ABOUT PAGE
 ============================================================ */
@@ -338,13 +493,594 @@ body {
 /* ====================================================================================================================
 ======================================================================================================================= */
 
+/* ============================================================
+   CONTACT RECIPE CARD
+============================================================ */
+/* CONTACT PAGE WRAPPER */
+.contact-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+    box-sizing: border-box;
+}
+
+/* Typography */
+.recipe-card,
+.recipe-card p,
+.recipe-card li,
+.recipe-card a,
+.recipe-card span {
+    font-family: 'Quicksand', sans-serif;
+}
+
+.recipe-card h2,
+.recipe-signoff {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Main Card */
+.recipe-card {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3.5rem;
+    background: #fffaf7;
+    border: 5px solid #f1c7d8;
+    border-radius: 30px;
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.08);
+    box-sizing: border-box;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.recipe-card.show-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all .8s ease;
+}
+
+/* Bookmark */
+.recipe-bookmark {
+    position: absolute;
+    top: -6px;
+    right: 35px;
+    background: #e7aeca;
+    color: white;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .8rem 1.2rem;
+    border-radius: 0 0 12px 12px;
+}
+
+/* Recipe Book Label */
+.recipe-label {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #b17c95;
+    margin-bottom: 1rem;
+}
+
+/* Main Heading */
+.recipe-card h2 {
+    color: #b14f81;
+    font-size: 3.4rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* Intro Text */
+.recipe-intro {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Freshly Baked Stamp */
+.bakery-stamp {
+    display: inline-block;
+    margin: 1.5rem 0;
+    padding: .7rem 1.3rem;
+    border: 3px solid #d889ac;
+    border-radius: 999px;
+    color: #b14f81;
+    font-weight: 700;
+    transform: rotate(-8deg);
+    background: #fff3f8;
+}
+
+/* Divider */
+.recipe-divider {
+    width: 85%;
+    height: 2px;
+    background: #efd4df;
+    margin: 2rem auto;
+}
+
+/* Email + Instagram Sections */
+.recipe-section {
+    max-width: 700px;
+    margin: auto;
+}
+
+.recipe-section h3 {
+    color: #b14f81;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.recipe-email {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    color: #93476a;
+}
+
+/* Buttons */
+.recipe-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.recipe-buttons a,
+.instagram-button {
+    background: #ffdcea;
+    border: 2px solid #ebb7cb;
+    color: #93476a;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: all .25s ease;
+}
+
+.recipe-buttons a:hover,
+.instagram-button:hover {
+    background: #ffcce0;
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 15px rgba(177,79,129,.15);
+}
+
+/* Instagram Username */
+.instagram-handle {
+    display: block;
+    margin-top: 1rem;
+    color:  #cfa293;
+    font-weight: 600;
+}
+
+/* Signature */
+.recipe-signoff {
+    margin-top: 2rem;
+    font-size: 2rem;
+    color: #b14f81;
+    line-height: 1.5;
+}
+
+/*  Floating Animation */
+.bakery-stamp {
+    animation:
+        bakeryFloat 5s ease-in-out infinite;
+}
+
+@keyframes bakeryFloat {
+    0% {
+        transform: rotate(-8deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-8deg) translateY(-5px);
+    }
+    100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .recipe-card {
+        padding: 2rem;
+    }
+    .recipe-card h2 {
+        font-size: 2.5rem;
+    }
+    .recipe-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ====================================================================================================================
+======================================================================================================================= */
+/* ====================================================================================================================
+======================================================================================================================= */
+
+/* ============================================================
+   MENU CATEGORY NAVIGATION
+============================================================ */
+
+/* Menu Hero */
+.menu-hero{
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+.menu-hero h1{
+
+    font-family:'Dancing Script', cursive;
+
+    font-size:5rem;
+
+    color:var(--accent-color);
+
+    margin:10px 0;
+}
+
+.menu-subtitle{
+
+    font-size:1.15rem;
+
+    max-width:700px;
+
+    margin:auto;
+
+    line-height:1.8;
+}
+
+/* Menu Card */
+.menu-card{
+
+    background:var(--card-bg);
+
+    border:5px solid var(--card-border);
+
+    border-radius:30px;
+
+    width:min(1100px,95%);
+
+    margin:30px auto;
+
+    padding:35px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+
+/* category navigation */
+.category-nav{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-bottom:40px;
+}
+
+.category-btn{
+
+    background:var(--card-bg);
+
+    border:3px solid var(--accent-color);
+
+    color:var(--accent-color);
+
+    padding:12px 22px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-family:'Quicksand', sans-serif;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.category-btn:hover{
+
+    background:var(--accent-color);
+
+    color:white;
+
+    transform:translateY(-3px);
+}
+
+.category-btn.active{
+
+    background:var(--accent-color);
+
+    color:white;
+}
+
+/* Category Sections */
+.category-section{
+
+    display:none;
+}
+
+.category-section.active{
+
+    display:block;
+}
+
+/* Menu Item */
+.menu-item{
+
+    border-bottom:2px dotted #e8bfd1;
+}
+
+.menu-header{
+
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:24px 10px;
+
+    cursor:pointer;
+
+    font-size:1.3rem;
+
+    font-family:'Quicksand', sans-serif;
+
+    color:var(--accent-color);
+
+    transition:.3s;
+}
+
+.menu-header:hover{
+
+    padding-left:20px;
+}
+
+.symbol{
+
+    font-size:2rem;
+
+    transition:.3s;
+}
+
+.menu-item.active .symbol{
+
+    transform:rotate(45deg);
+}
+
+/* Expandable Content */
+.menu-content{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:
+    max-height .4s ease,
+    padding .4s ease;
+
+    padding:0 10px;
+}
+
+.menu-item.active .menu-content{
+
+    max-height:5000px;
+
+    padding:0 10px 30px;
+}
+
+.menu-actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.menu-divider{
+    margin:20px 0;
+    border:none;
+    border-top:2px dotted var(--card-border);
+}
+
+.price{
+
+    font-size:1.5rem;
+
+    font-weight:bold;
+
+    color:var(--accent-color);
+
+    margin-bottom:15px;
+}
+
+
+/* Allergen Badges */
+.badges{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin:15px 0 20px 0;
+}
+
+.badges span{
+
+    background:#ffe5ef;
+
+    color:#b03b61;
+
+    padding:8px 15px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+    font-size:.95rem;
+}
+
+/* Order Button */
+.order-btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:var(--accent-color);
+
+    color:white;
+
+    padding:12px 24px;
+
+    border-radius:30px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.order-btn:hover{
+
+    background:var(--hover-gold);
+
+    color:var(--text-color);
+
+    transform:translateY(-2px);
+}
+
+/* Fresh From The Bakery */
+.bakery-info{
+
+    width:min(1100px,95%);
+
+    margin:40px auto;
+
+    padding:35px;
+
+    background:var(--card-bg);
+
+    border:5px solid var(--card-border);
+
+    border-radius:30px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+    text-align:center;
+}
+
+.bakery-info h2{
+
+    font-family:'Dancing Script', cursive;
+
+    font-size:3rem;
+
+    color:var(--accent-color);
+
+    margin-bottom:15px;
+}
+
+.bakery-info p{
+
+    max-width:700px;
+
+    margin:15px auto;
+
+    line-height:1.8;
+}
+
+
+/* Dark Mode Menu */
+.dark_mode {
+
+  --body-bg: #2b2226;        /* chocolate plum */
+
+  --text-color: #cfa293;     /* vanilla cream */
+
+  --accent-color: #f7a8c4;  /* strawberry frosting */
+
+  --card-bg: #3a2d32;       /* dark bakery box */
+
+  --card-border: #d98fb2;   /* pink frosting */
+
+  --hover-gold: #f4c56a;    /* cookie gold */
+
+  --sprinkle-1: #f6b3d1;
+
+  --sprinkle-2: #ffe8c6;
+
+}
+.dark_mode .menu-header,
+.dark_mode .menu-subtitle,
+.dark_mode .bakery-info p,
+.dark_mode p {
+
+    color:#cfa293;
+}
+.dark_mode .menu-hero h1,
+.dark_mode .bakery-info h2 {
+
+    color:#ffb6d5;
+}
+
+
+/* ====================================================================================================================
+======================================================================================================================= */
+/* ====================================================================================================================
+======================================================================================================================= */
+
+/* ============================================================
+  ORDER FORM PAGE
+============================================================ */
+
+
+
+/* ====================================================================================================================
+======================================================================================================================= */
+/* ====================================================================================================================
+======================================================================================================================= */
+
+/* ============================================================
+  CUSTOMER DASHBOARD PAGE
+============================================================ */
+
+
+/* ====================================================================================================================
+======================================================================================================================= */
+/* ====================================================================================================================
+======================================================================================================================= */
+
 
 /* ============================================================
    FLOAT IMAGE — BIG COOKIE ICON
 ============================================================ */
 .float-icon {
   float: right;
-  width: 220px; /* Bigger cookie image */
+  width: 300px; /* Bigger cookie image */
   margin-left: 20px;
   margin-bottom: 20px;
   border-radius: 15px;
@@ -428,19 +1164,12 @@ body {
 
 .account-btn {
   background-color: var(--accent-color);
-
   color: white;
-
   text-decoration: none;
-
   padding: 10px 16px;
-
   border-radius: 15px;
-
   font-family: 'Quicksand', sans-serif;
-
   font-weight: 600;
-
   transition: all .3s ease;
 }
 
@@ -518,3 +1247,4 @@ body {
 ======================================================================================================================= */
 /* ====================================================================================================================
 ======================================================================================================================= */
+

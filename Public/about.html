@@ -1,48 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Defines the character encoding for the webpage -->
   <meta charset="UTF-8">
+
+  <!-- Makes the page responsive on different screen sizes and devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
   <title>About Vonnie Treats</title>
 
-  <!-- Bubble-style bakery fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- Imports custom Google Fonts used throughout the site -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet containing overall site styling -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional stylesheet for app-specific styling -->
+  <link rel="stylesheet" href="/app.css">
 </head>
 
-<!-- Dark mode toggle button (works across all pages) -->
-  <button id="theme_toggler" class="theme-btn">Dark or Light mode</button>
+<body>
 
-  <!-- Header section -->
-  <header class="site-header">
-    <div class="logo">
-      <img src="images/vonniewebsitepicture.png" alt="Vonnie Treats Logo" class="logo-img">
-      <h1>Vonnie Treats</h1>
-    </div>
-  </header>
-
-  <!-- Main content wrapper -->
+  <!-- Main content area for the About page -->
   <main class="content">
 
-    <!-- About section card -->
+    <!-- About section introducing the story and mission of Vonnie Treats -->
     <section class="about-section">
 
-      <!-- Big cookie image floating on the right -->
-      <img src="images/cookie.png" alt="Cookie Icon" class="float-icon">
+      <!-- Personal photo displayed beside the about content -->
+      <img src="/images/Myself.png"
+           alt="A picture of myself"
+           class="float-icon">
 
+      <!-- Section heading -->
       <h2>About Vonnie Treats</h2>
 
-      <!-- Paragraph 1 -->
+      <!-- Background story explaining how Vonnie Treats began -->
       <p>
-        The origin of Vonnie Treats started in the seventh grade with a heart‑shaped pan passed down from my grandma, along with her chocolate cake recipe. That pan and that recipe was the start of a new beginning. Seeing the reactions to that chocolate cake lit a fire that has yet to burn out. That moment showed me how powerful baking could be, and it became the foundation of my passion.
+        The origin of Vonnie Treats started in the seventh grade with a heart-shaped pan passed down from my grandma, along with her chocolate cake recipe. That pan and that recipe was the start of a new beginning. Seeing the reactions to that chocolate cake lit a fire that has yet to burn out. That moment showed me how powerful baking could be, and it became the foundation of my passion.
       </p>
 
-      <!-- Paragraph 2 -->
+      <!-- Purpose of creating the website and what visitors can expect -->
       <p>
         I created this site to build a space where people can come to see my baked goods, explore what I offer, and potentially purchase treats. Vonnie Treats is meant to be a welcoming place where customers can browse my creations, learn more about my baking journey, and stay connected as my business grows.
       </p>
 
-      <!-- Paragraph 3 -->
+      <!-- Mission statement and personal motivation behind the business -->
       <p>
         My motivation for Vonnie Treats is to bring a taste of home to my customers while connecting with different individuals. Every dessert I make carries a piece of my family, my memories, and the joy baking brings me. Through this business, I hope to share comfort, creativity, and warmth with everyone who visits or chooses to enjoy one of my treats.
       </p>
@@ -50,27 +54,8 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <p>&copy; 2026 Vonnie's Treats</p>
-  </footer>
+  <!-- Loads JavaScript functionality for the site after the page has been parsed -->
+  <script src="/site.js" defer></script>
 
 </body>
 </html>
-
-<!-- Menu toggle button for mobile-friendly dropdown navigation -->
-    <button id="menu-toggle" class="menu-toggle">Menu</button>
-
-    <!-- Dropdown navigation menu with dessert icons for extra charm -->
-    <nav class="dropdown-nav" id="dropdown-nav">
-      <a href="index.html"><img src="images/brownie.png" class="menu-icon">Home</a>
-      <a href="about.html"><img src="images/cupcake.png" class="menu-icon">About</a>
-      <a href="contact.html"><img src="images/donut.png" class="menu-icon">Contact</a>
-      <a href="Menu.html"><img src="images/bundt cake.png" class="menu-icon">Menu</a>
-      <a href="orderform.html"><img src="images/cinnamon roll.png" class="menu-icon">orderform</a>
-      <a href="customerdashboard.html"><img src="images/cheesecake.png" class="menu-icon">customerdashboard</a>
-    </nav>
-
-
-<script src="theme.js"></script>
-<script src="menu.js"></script>

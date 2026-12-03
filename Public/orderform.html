@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Defines the character encoding used by the webpage -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures the page is responsive on mobile and desktop devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
+  <title>Vonnie Treats | Order Form</title>
+
+  <!-- Imports custom fonts used throughout the Vonnie Treats website -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet containing website-wide styles -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional styles specific to application features -->
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+  <!-- Main container for the order form and order history -->
+  <main class="wrap">
+
+    <!-- Order slip styled form for placing bakery orders -->
+    <section class="slip" id="slip">
+
+      <!-- Order slip header -->
+      <div class="slip-head">
+
+        <!-- Bakery name -->
+        <span class="slip-title">Vonnie Treats</span>
+
+        <!-- Document type label -->
+        <span class="slip-sub">Order Slip</span>
+
+        <!-- Displays the order number or NEW when creating an order -->
+        <span class="slip-no" id="slip-no">No. NEW</span>
+
+      </div>
+
+      <!-- Displays the logged-in customer's name -->
+      <p class="slip-for">
+        Order for:
+        <strong id="slip-name"></strong>
+      </p>
+
+      <!-- Main order submission form -->
+      <form id="order-form" novalidate>
+
+        <!-- Hidden field used to store the order ID when editing an existing order -->
+        <input type="hidden" id="order-id">
+
+        <!-- Dropdown menu containing available bakery items -->
+        <label for="menu_item_id">Treat</label>
+        <select id="menu_item_id" required>
+          <option value="">Loading…</option>
+        </select>
+
+        <!-- Appears when a menu item has multiple versions available -->
+        <div id="version-row" hidden>
+
+          <!-- Version selection heading -->
+          <p class="field-label">Which version would you like?</p>
+
+          <!-- Toggle buttons for selecting regular or vegan options -->
+          <div class="version-toggle"
+               id="version-toggle"
+               role="group"
+               aria-label="Choose a version">
+
+            <button type="button"
+                    class="ver-btn active"
+                    data-ver="regular">
+              Regular
+            </button>
+
+            <button type="button"
+                    class="ver-btn"
+                    data-ver="vegan">
+              Vegan 🌱
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Displays allergen information for the selected item -->
+        <div id="allergen-box" class="allergen-box" hidden>
+          <strong>⚠ Allergens:</strong>
+          <span id="allergen-list"></span>
+        </div>
+
+        <!-- Order quantity and pickup date inputs -->
+        <div class="field-row">
+
+          <div>
+
+            <!-- Quantity selector -->
+            <label for="quantity">Quantity</label>
+            <input
+              type="number"
+              id="quantity"
+              min="1"
+              max="100"
+              value="1"
+              required
+            >
+
+          </div>
+
+          <div>
+
+            <!-- Customer pickup date selection -->
+            <label for="pickup_date">Pickup date</label>
+            <input
+              type="date"
+              id="pickup_date"
+              required
+            >
+
+          </div>
+
+        </div>
+
+        <!-- Customer notes and special order requests -->
+        <label for="notes">Special requests</label>
+        <textarea
+          id="notes"
+          maxlength="300"
+          rows="3"
+          placeholder="Flavors, allergies, writing on a cake…">
+        </textarea>
+
+        <!-- Displays the calculated order total -->
+        <div class="slip-total">
+          Estimated total
+          <strong id="total">$0.00</strong>
+        </div>
+
+        <!-- Form action buttons -->
+        <div class="slip-actions">
+
+          <!-- Submits a new order or saves edits -->
+          <button type="submit" class="btn" id="submit-btn">
+            Place order
+          </button>
+
+          <!-- Cancels order editing mode -->
+          <button type="button"
+                  class="btn btn-ghost"
+                  id="cancel-edit"
+                  hidden>
+            Cancel edit
+          </button>
+
+        </div>
+
+        <!-- Displays success and error messages -->
+        <p id="form-msg" class="form-msg" role="status"></p>
+
+      </form>
+
+      <!-- Important customer notice about food preparation -->
+      <p class="slip-foot">
+        Baked fresh to order. Prepared in a shared kitchen,
+        so please list any allergies above.
+      </p>
+
+    </section>
+
+    <!-- Customer order history section -->
+    <section class="orders-section">
+
+      <!-- Section heading -->
+      <h2>My order slips</h2>
+
+      <!-- Container where previous orders are loaded dynamically -->
+      <div id="order-list" class="order-list"></div>
+
+    </section>
+
+  </main>
+
+  <!-- Loads shared functionality used throughout the website -->
+  <script src="/site.js" defer></script>
+
+  <!-- Loads order form functionality, calculations, and order management features -->
+  <script src="/orders.js" defer></script>
+
+</body>
+</html>

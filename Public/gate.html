@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Defines the character encoding used by the webpage -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures proper responsive behavior on mobile and desktop devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
+  <title>Vonnie Treats | Account needed</title>
+
+  <!-- Imports custom Google Fonts used throughout the website -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main website stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional application-specific styles -->
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+  <!-- Main wrapper used to center and contain the page content -->
+  <div class="home-wrapper">
+
+    <!-- Access restriction card shown to visitors who are not logged in -->
+    <section class="home-card calling-card gate-card">
+
+      <!-- Lock icon visually indicates protected content -->
+      <div class="gate-icon" aria-hidden="true">🔒</div>
+
+      <!-- Heading explaining why access is restricted -->
+      <h2>This page is for customers</h2>
+
+      <!-- Message informing users that an account is required -->
+      <p>
+        The Order Form and Customer Dashboard are only open to
+        logged-in customers. Log in or create a free account
+        to keep going.
+      </p>
+
+      <!-- Navigation buttons for authentication options -->
+      <div class="gate-actions">
+
+        <!-- Directs existing customers to the login page -->
+        <a id="gate-login" href="/login.html" class="btn">
+          Log in
+        </a>
+
+        <!-- Directs new visitors to create an account -->
+        <a id="gate-register"
+           href="/register.html"
+           class="btn btn-ghost">
+          Register
+        </a>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    /* ==========================================
+       Redirect Preservation
+       Sends users back to their original page
+       after successfully logging in or registering.
+    ========================================== */
+
+    // Check that the visitor is not already on the gate page
+    if (location.pathname !== "/gate.html") {
+
+      // Store the page the user originally wanted to access
+      const q = "?next=" + encodeURIComponent(location.pathname);
+
+      // Add the destination page to the login link
+      document.getElementById("gate-login").href += q;
+
+      // Add the destination page to the registration link
+      document.getElementById("gate-register").href += q;
+    }
+  </script>
+
+  <!-- Loads shared website functionality -->
+  <script src="/site.js" defer></script>
+
+</body>
+</html>

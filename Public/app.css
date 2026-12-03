@@ -1,0 +1,232 @@
+/* ============================================================
+   app.css  (loads AFTER styles.css)
+   1. Fixes for dark mode + oversized headings
+   2. Header / account chip
+   3. Forms and buttons
+   4. Home storefront
+   5. Gate page
+   6. Order slip
+   7. Customer dashboard
+============================================================ */
+
+/* ---------- 1. Variables + fixes ---------- */
+:root {
+  --shadow-color: rgba(90, 62, 43, .18);
+  --button-bg: var(--accent-color);
+  --button-text: #fff;
+  --button-hover: var(--hover-gold);
+  --divider-color: var(--card-border);
+  --paper: #fffdf6;
+  --ink: #5a3e2b;
+  --ok: #2f7d4f;
+  --error: #b3263e;
+}
+.dark_mode {
+  --shadow-color: rgba(0, 0, 0, .45);
+  --button-text: #2b2226;
+  --paper: #3a2d32;
+  --ink: #f1d9cc;
+  --ok: #8fd6a8;
+  --error: #ff9aa9;
+}
+body { margin: 0; min-height: 100vh; }
+.about-section h2 { font-size: 3.2rem; }
+.dark_mode .recipe-card h2,
+.dark_mode .recipe-card h3,
+.dark_mode .recipe-label { color: var(--accent-color); }
+.dark_mode .recipe-card { color: var(--text-color); }
+a { color: var(--accent-color); }
+:focus-visible { outline: 3px solid var(--hover-gold); outline-offset: 2px; }
+.empty-note { text-align: center; font-style: italic; padding: 1rem; }
+
+/* ---------- 2. Header ---------- */
+.site-header { padding-right: 7rem; gap: 1rem; }
+a.logo { text-decoration: none; }
+.account-links { align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.welcome-chip {
+  background: var(--card-bg); color: var(--accent-color);
+  border: 3px double var(--accent-color); border-radius: 999px;
+  padding: 8px 16px; font-weight: 700;
+}
+.dropdown-nav a { display: flex; align-items: center; padding: .35rem .25rem; text-decoration: none; color: var(--accent-color); }
+.dropdown-nav a[aria-current="page"] { text-decoration: underline wavy var(--hover-gold); }
+@media (max-width: 700px) {
+  .site-header { grid-template-columns: 1fr; padding: 1rem 5.5rem 1rem 1rem; }
+  .logo-img { height: 80px; }
+  .logo h1 { font-size: 2.6rem; }
+}
+
+/* ---------- 3. Forms + buttons ---------- */
+.wrap { width: min(1000px, 94%); margin: 2rem auto; }
+label { display: block; margin: 1rem 0 .3rem; font-weight: 700; }
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], select, textarea {
+  width: 100%; box-sizing: border-box; padding: .7rem .9rem; font: inherit;
+  color: var(--ink); background: var(--paper);
+  border: 2px solid var(--card-border); border-radius: 12px;
+}
+textarea { resize: vertical; }
+small { display: block; opacity: .8; margin-top: .25rem; }
+.btn {
+  display: inline-block; cursor: pointer; text-decoration: none; font: inherit; font-weight: 700;
+  background: var(--accent-color); color: var(--button-text); border: 2px solid var(--accent-color);
+  border-radius: 999px; padding: .7rem 1.5rem; transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--hover-gold); border-color: var(--hover-gold); color: #3b2a1f; transform: translateY(-2px); }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.btn-ghost { background: transparent; color: var(--accent-color); }
+.btn-small { padding: .4rem 1rem; font-size: .9rem; }
+.btn-danger { background: transparent; color: var(--error); border-color: var(--error); }
+.btn-danger:hover { background: var(--error); border-color: var(--error); color: #fff; }
+.form-msg { min-height: 1.4em; font-weight: 700; margin: 1rem 0 0; }
+.form-msg.ok { color: var(--ok); }
+.form-msg.error { color: var(--error); }
+.auth-card { width: min(460px, 90vw); box-sizing: border-box; }
+.auth-card .btn { margin-top: 1.2rem; }
+
+/* ---------- 4. Home storefront ---------- */
+.storefront { width: min(1100px, 95%); margin: 2.5rem auto; }
+.awning {
+  height: 64px; border-radius: 18px 18px 0 0; position: relative;
+  background: repeating-linear-gradient(90deg, var(--accent-color) 0 48px, #fff 48px 96px);
+  box-shadow: 0 6px 12px var(--shadow-color);
+}
+.awning::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 24px;
+  background:
+    radial-gradient(circle at 24px 0, var(--accent-color) 24px, transparent 25px),
+    radial-gradient(circle at 72px 0, #fff 24px, transparent 25px);
+  background-size: 96px 24px; background-repeat: repeat-x;
+}
+.shop-window {
+  background: var(--card-bg); border: 6px double var(--accent-color); border-top: 0;
+  border-radius: 0 0 24px 24px; padding: 3.5rem 1.5rem 2rem; text-align: center;
+  box-shadow: 0 8px 18px var(--shadow-color);
+}
+.shop-window h2 { font-size: 3.4rem; margin: 1rem 0 .5rem; color: var(--accent-color); }
+.shop-window p { max-width: 60ch; margin: .4rem auto; line-height: 1.7; }
+.open-sign {
+  display: inline-block; padding: .35rem 1.2rem; border-radius: 10px; font-weight: 700;
+  color: var(--accent-color); border: 3px dashed var(--accent-color); background: var(--paper);
+  transform: rotate(-2deg);
+}
+.shelf {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;
+  margin: 2rem 0 1.5rem; padding: 1rem 1rem 0; border-bottom: 10px solid #c99a6b;
+}
+.shelf figure { margin: 0; text-align: center; }
+.shelf img { height: 100px; width: auto; max-width: 140px; object-fit: contain; display: block; margin: 0 auto; }
+.shelf figcaption { font-size: .85rem; font-weight: 700; padding: .4rem 0 .6rem; }
+.door-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.5rem; }
+
+/* ---------- Menu extras ---------- */
+.menu-thumb { height: 110px; width: auto; max-width: 100%; object-fit: contain; float: right; margin: 0 0 .5rem 1rem; }
+.menu-content::after { content: ""; display: block; clear: both; }
+
+/* ---------- 5. Gate ---------- */
+.gate-card { text-align: center; width: min(520px, 90vw); box-sizing: border-box; }
+.gate-icon { font-size: 3rem; }
+.gate-card h2 { font-size: 2.8rem; color: var(--accent-color); margin: .5rem 0; }
+.gate-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+
+/* ---------- 6. Order slip ---------- */
+.slip {
+  background: var(--paper); color: var(--ink); position: relative;
+  padding: 2rem 2rem 1.5rem; margin-bottom: 2.5rem;
+  border-left: 3px solid var(--card-border); border-right: 3px solid var(--card-border);
+  border-top: 3px dashed var(--accent-color); border-bottom: 3px dashed var(--accent-color);
+  box-shadow: 0 10px 22px var(--shadow-color);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+}
+.slip label, .slip input, .slip select, .slip textarea, .slip p, .slip button { font-family: inherit; }
+.slip-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem;
+  border-bottom: 2px solid var(--ink); padding-bottom: .6rem; }
+.slip-title { font-family: 'Dancing Script', cursive; font-size: 2.4rem; font-weight: 700; color: var(--accent-color); }
+.slip-sub { font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.slip-no { font-weight: 700; color: var(--accent-color); }
+.slip-for { margin: 1rem 0 0; }
+.field-row { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+.slip-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.2rem;
+  padding-top: .8rem; border-top: 2px dotted var(--ink); font-size: 1.1rem; }
+.slip-total strong { font-size: 1.6rem; color: var(--accent-color); }
+.slip-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+.slip-foot { font-size: .85rem; opacity: .85; margin-top: 1.2rem; }
+
+.orders-section h2 { font-size: 2.8rem; color: var(--accent-color); text-align: center; }
+.order-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+.order-card {
+  background: var(--card-bg); border: 4px solid var(--card-border); border-radius: 18px;
+  padding: 1.2rem; box-shadow: 0 6px 14px var(--shadow-color);
+}
+.order-card h3 { margin: 0; font-size: 1.15rem; }
+.order-card p { margin: .5rem 0; }
+.order-top { display: flex; justify-content: space-between; gap: .5rem; align-items: flex-start; }
+.order-notes { font-style: italic; }
+.order-total { font-weight: 700; font-size: 1.2rem; color: var(--accent-color); }
+.order-actions { display: flex; gap: .6rem; }
+.order-locked { font-size: .85rem; opacity: .85; }
+.status { display: inline-block; padding: .15rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700;
+  background: #ffe9a8; color: #5a4300; white-space: nowrap; }
+.status-baking { background: #ffd2b0; color: #6a3200; }
+.status-ready { background: #c7efd3; color: #1b5e37; }
+.status-pickedup { background: #e1e1e1; color: #444; }
+
+/* ---------- 7. Customer dashboard ---------- */
+.dash-hello { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+.dash-hello h2 { margin: 0; font-size: 3rem; color: var(--accent-color); }
+.dash-hello p { margin: .3rem 0; }
+.dash-cupcake { height: 110px; width: auto; }
+.dash-email { font-weight: 700; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat {
+  display: flex; flex-direction: column; gap: .3rem; padding: 1.2rem 1rem;
+   /* Solid background with no notebook lines */
+  background-color: var(--paper);
+  border: 3px solid var(--card-border); border-radius: 12px; box-shadow: 0 4px 10px var(--shadow-color);
+}
+.stat-num { font-family: 'Dancing Script', cursive; font-size: 2.6rem; font-weight: 700; color: var(--accent-color); line-height: 1.1; }
+.stat-label { font-weight: 700; }
+.dash-card {
+  background: var(--card-bg); border: 5px solid var(--card-border); border-radius: 24px;
+  padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 8px 18px var(--shadow-color);
+}
+.dash-card h3 { margin-top: 0; font-family: 'Dancing Script', cursive; font-size: 2.2rem; }
+.next-when { font-size: 1.3rem; font-weight: 700; margin: 0 0 .3rem; }
+.table-scroll { overflow-x: auto; }
+.recent-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+.recent-table th, .recent-table td { text-align: left; padding: .6rem .5rem; border-bottom: 2px dotted var(--card-border); }
+.recent-table th { color: var(--accent-color); }
+@media (max-width: 600px) { .dash-hello { flex-direction: column; text-align: center; } .dash-hello h2 { font-size: 2.3rem; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Vegan option toggle ---------- */
+.version-toggle { display: inline-flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 1rem; }
+.ver-btn {
+  font: inherit; font-weight: 700; cursor: pointer; padding: .4rem 1.1rem; border-radius: 999px;
+  border: 2px solid var(--accent-color); background: transparent; color: var(--accent-color);
+}
+.ver-btn.active { background: var(--accent-color); color: var(--button-text); }
+.field-label { font-weight: 700; margin: 1rem 0 .1rem; }
+.allergen-box { margin-top: 1rem; padding: .7rem 1rem; border: 2px dashed var(--error); border-radius: 10px; }
+.vegan-tag { font-size: .75rem; margin-left: .7rem; color: var(--ok); font-weight: 700; }
+
+/* ---------- Regular + Vegan blocks on the menu, stacked version buttons on the order form ---------- */
+.version-block { margin-bottom: 1.2rem; }
+.version-title { margin: 0 0 .2rem; font-size: 1.05rem; color: var(--accent-color); }
+.vegan-block { padding-top: 1rem; border-top: 2px dotted var(--card-border); }
+.version-toggle { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+.ver-btn { border-radius: 14px; text-align: left; padding: .6rem 1rem; }
+
+/* Make the hidden attribute always win (otherwise .btn shows hidden buttons) */
+[hidden] { display: none !important; }
+
+/* ---------- Menu button sits in the pink header and scrolls away with the page ---------- */
+.menu-toggle {
+  position: absolute !important; top: 20px !important; right: 20px !important;
+  z-index: 999999 !important; transform: none !important; margin: 0 !important;
+}
+.dropdown-nav {
+  position: absolute !important; top: 70px !important; right: 20px !important;
+  z-index: 999999 !important; transform: none !important;
+}

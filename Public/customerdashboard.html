@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Defines the character encoding for the webpage -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures proper scaling and responsiveness on all devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title displayed in the browser tab -->
+  <title>Vonnie Treats | Customer Dashboard</title>
+
+  <!-- Imports custom fonts used throughout the website -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&family=Nunito:wght@300;400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet containing site-wide styles -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Additional application-specific styles -->
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+  <!-- Main dashboard container -->
+  <main class="wrap">
+
+    <!-- Welcome section displaying customer information -->
+    <section class="dash-hello calling-card">
+
+      <!-- Decorative cupcake image for branding -->
+      <img src="/images/cupcake.png" alt="" class="dash-cupcake">
+
+      <div>
+
+        <!-- Personalized greeting populated by JavaScript -->
+        <h2>
+          Welcome back,
+          <span id="dash-name"></span>!
+        </h2>
+
+        <!-- Displays the customer's account email -->
+        <p>
+          Your bakery account
+          <span class="dash-email" id="dash-email"></span>
+        </p>
+
+        <!-- Area for displaying dashboard or account errors -->
+        <p id="dash-error" class="form-msg error" role="alert"></p>
+
+      </div>
+    </section>
+
+    <!-- Summary statistics section showing customer order information -->
+    <section class="stat-grid" aria-label="Your order summary">
+
+      <!-- Total number of orders placed -->
+      <div class="stat">
+        <span class="stat-num" id="stat-total">–</span>
+        <span class="stat-label">Orders placed</span>
+      </div>
+
+      <!-- Number of orders currently pending -->
+      <div class="stat">
+        <span class="stat-num" id="stat-pending">–</span>
+        <span class="stat-label">Waiting to be baked</span>
+      </div>
+
+      <!-- Total amount spent across all orders -->
+      <div class="stat">
+        <span class="stat-num" id="stat-spent">–</span>
+        <span class="stat-label">Total of all orders</span>
+      </div>
+
+      <!-- Displays the date the customer first registered -->
+      <div class="stat">
+        <span class="stat-num" id="stat-since">–</span>
+        <span class="stat-label">Customer since</span>
+      </div>
+
+    </section>
+
+    <!-- Displays information about the customer's next order pickup -->
+    <section class="dash-card">
+
+      <h3>Next pickup</h3>
+
+      <!-- Content populated dynamically by JavaScript -->
+      <div id="next-pickup">
+        <p>Loading…</p>
+      </div>
+
+    </section>
+
+    <!-- Recent orders section -->
+    <section class="dash-card">
+
+      <h3>Recent orders</h3>
+
+      <!-- Scrollable container for the order history table -->
+      <div class="table-scroll">
+
+        <table class="recent-table">
+
+          <!-- Table headings -->
+          <thead>
+            <tr>
+              <th>Treat</th>
+              <th>Qty</th>
+              <th>Pickup</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <!-- Recent order data inserted dynamically -->
+          <tbody id="recent-body">
+            <tr>
+              <td colspan="5">Loading…</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Quick action buttons for commonly used customer actions -->
+      <div class="door-actions">
+
+        <!-- Create a new bakery order -->
+        <a href="/orderform.html" class="btn">
+          New order
+        </a>
+
+        <!-- View, edit, or delete existing orders -->
+        <a href="/orderform.html#order-list" class="btn btn-ghost">
+          Edit or delete orders
+        </a>
+
+        <!-- Browse the available bakery menu -->
+        <a href="/menu.html" class="btn btn-ghost">
+          Browse the menu
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Loads shared website functionality -->
+  <script src="/site.js" defer></script>
+
+  <!-- Loads dashboard-specific functionality and data -->
+  <script src="/dashboard.js" defer></script>
+
+</body>
+</html>
