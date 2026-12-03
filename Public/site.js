@@ -265,8 +265,6 @@
 
   /* ==========================================
      Global Promise
-     Other pages can wait for initialization
-     before running their own scripts.
   ========================================== */
   window.VTReady = init();
 
