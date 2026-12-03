@@ -1,10 +1,7 @@
 /* ============================================================
-   SITE CHROME: Header, Navigation Menu, Theme Toggle,
+   Header, Navigation Menu, Theme Toggle,
    Footer, and User Authentication Display
 
-   Every page loads this script first. Other scripts can
-   wait for window.VTReady, which provides user information
-   and utility functions.
 ============================================================ */
 (function () {
 
