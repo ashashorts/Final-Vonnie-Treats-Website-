@@ -164,7 +164,7 @@
       const info = payText(data.order.id);
       await loadOrders();
       resetForm();
-      show(id ? "Order updated. " + info : `Order placed! Your order number is ${data.order.id}. ${info}`, "ok");
+      show(id ? "Order updated. " + info : `Order placed! Your order number is ${data.order.id}. ${info}` + 'Go to customer dashboard to view your order.', "ok");
     } catch (err) { show(err.message, "error"); }
     $("submit-btn").disabled = false;
   });
