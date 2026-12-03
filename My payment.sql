@@ -1,4 +1,4 @@
--- RUN THIS ONCE in MySQL Workbench. Adds payment info to your existing orders table.
+-- Adds payment info to your existing orders table.
 -- Old orders become "Pay at pickup" / "Unpaid".
 USE vonnie_db;
 
