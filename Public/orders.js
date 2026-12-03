@@ -27,8 +27,8 @@
   // after a successful order submission.
   const PAYMENT_INFO = {
     "Pay at pickup": "Pay when you pick up your treats.",
-    "Cash App": "Send payment on Cash App to $YOUR-CASHAPP-TAG and put {n} in the note.",
-    "Zelle": "Send payment with Zelle to YOUR-ZELLE-EMAIL-OR-PHONE and put {n} in the note."
+    "Cash App": "Send payment on Cash App to $YOUR-CASHAPP-TAG.",
+    "Zelle": "Send payment with Zelle to YOUR-ZELLE-EMAIL-OR-PHONE."
   };
   const payMethod = () => document.querySelector('input[name="payment_method"]:checked').value;
   const payText = n => PAYMENT_INFO[payMethod()].replace("{n}", n ? "order number " + n : "your order number");
